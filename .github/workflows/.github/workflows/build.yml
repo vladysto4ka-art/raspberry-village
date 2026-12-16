@@ -1,0 +1,23 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build release
+        run: cargo build --release
+      - name: Upload RaspberryVillage.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: RaspberryVillage
+          path: target/release/RaspberryVillage.exe
+          if-no-files-found: error
