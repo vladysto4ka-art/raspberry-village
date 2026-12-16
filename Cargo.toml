@@ -1,0 +1,25 @@
+[package]
+name = "raspberry_village"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "RaspberryVillage"
+path = "src/main.rs"
+
+[dependencies]
+winit = { version = "0.29", features = ["rwh_05"] }
+pixels = "0.13"
+byteorder = "1.5"
+lz4_flex = "0.11"
+lzxd = "0.2"
+image = { version = "0.24", default-features = false, features = ["png"] }
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.52"
+
+[profile.release]
+strip = true
+lto = true
+opt-level = 3
+codegen-units = 1
